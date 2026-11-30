@@ -31,8 +31,10 @@ def _():
 
 @app.cell
 def _(mo):
-    qc_folder_explorer=mo.ui.file_browser (label="Directory with QC reports",selection_mode='directory',multiple=False, restrict_navigation=False)
-    plate = mo.ui.text(label='Plate name',placeholder="BR00150248")
+    qc_folder_explorer=mo.ui.file_browser (label="Directory with QC reports",selection_mode='directory',
+                                           value = mo.cli_args().get("local-folder" or '.'),
+                                           multiple=False, restrict_navigation=False)
+    plate = mo.ui.text(label='Plate name', value = mo.cli_args().get("plate") or '')
     return plate, qc_folder_explorer
 
 
