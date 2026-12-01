@@ -10,7 +10,7 @@ def download_for_recipe(
 ):
     for plate in plate_list:
         top_folder_fixed = f"{topfolder}/broad".replace('//','/').replace('s3:/','s3://')
-        locations_dict = {f"{top_folder_fixed}/images/{batch}/images_preprocessed/barcoding/{plate}/":[os.path.join(localdir, "images_preprocessed","barcoding",plate ),None],
+        locations_dict = {f"{top_folder_fixed}/images/{batch}/images_preprocessed/barcoding/{plate}/":[os.path.join(localdir, "images_preprocessed","barcoding",plate ),["--exclude", "*Cycle*tiff"]],
                           f"{top_folder_fixed}/workspace/analysis/{batch}/":[os.path.join(localdir,"analysis",batch),["--exclude", "*", "--include", f"{plate}*"]],
                           f"{top_folder_fixed}/workspace/load_data_csv/{batch}/":[os.path.join(localdir,"load_data_csv",batch),["--exclude", "*", "--include", f"{plate}*combined*"]]}
         for sync_path, cmds in locations_dict.items():
