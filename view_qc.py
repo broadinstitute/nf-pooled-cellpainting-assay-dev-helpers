@@ -9,7 +9,7 @@
 
 import marimo
 
-__generated_with = "0.25.1"
+__generated_with = "0.26.0"
 app = marimo.App(width="medium")
 
 
@@ -47,19 +47,16 @@ def _(mo):
 
     For already-stitched-together pngs (currently 1, 3, 5, 7, 11), put up a single image viewer); for full HTML report (13) embed it directly; for one-align-per-well (currently 4, 8) make a grid. For cross-cycle barcode alignment (currently 9), show one set per well
     """)
-    return
 
 
 @app.cell
 def _(plate):
     plate
-    return
 
 
 @app.cell
 def _(qc_folder_explorer):
     qc_folder_explorer
-    return
 
 
 @app.cell
@@ -75,7 +72,6 @@ def _(mo):
     mo.md("""
     ## Illums
     """)
-    return
 
 
 @app.cell
@@ -86,7 +82,6 @@ def _(images_to_view, mo):
     else:
         ill_im = mo.md("Nothing with `illumination_painting` detected")
     ill_im
-    return
 
 
 @app.cell
@@ -97,7 +92,6 @@ def _(images_to_view, mo):
     else:
         ill_bc = mo.md("Nothing with `illumination_barcoding` detected")
     ill_bc
-    return
 
 
 @app.cell
@@ -105,29 +99,26 @@ def _(mo):
     mo.md("""
     ## Stitching
     """)
-    return
 
 
 @app.cell
 def _(images_to_view, mo):
     stitch_painting = [x for x in images_to_view if 'stitching_painting' in x]
     if len(stitch_painting) > 0:
-        stitch_p_im = mo.image(stitch_painting[0])
+        stitch_p_im = mo.vstack([mo.image(x) for x in stitch_painting])
     else:
         stitch_p_im = mo.md("Nothing with `stitching_painting` detected")
     stitch_p_im
-    return
 
 
 @app.cell
 def _(images_to_view, mo):
     stitch_barcoding = [x for x in images_to_view if 'stitching_barcoding' in x]
     if len(stitch_barcoding) > 0:
-        stitch_b_im = mo.image(stitch_barcoding[0])
+        stitch_b_im = mo.vstack([mo.image(x) for x in stitch_barcoding])
     else:
         stitch_b_im = mo.md("Nothing with `stitching_barcoding` detected")
     stitch_b_im
-    return
 
 
 @app.cell
@@ -135,7 +126,6 @@ def _(mo):
     mo.md("""
     ## Alignment
     """)
-    return
 
 
 @app.cell
@@ -177,7 +167,6 @@ def _(alignment, make_image_grid, mo):
     else:
         paint_grid = mo.md("### No cross-phenotying arm dectected")
     paint_grid
-    return
 
 
 @app.cell
@@ -189,7 +178,6 @@ def _(alignment, make_image_grid, mo):
     else:
         comb_grid = mo.md("### No cross-arm alignment detected")
     comb_grid
-    return
 
 
 @app.cell
@@ -211,7 +199,6 @@ def _(alignment, make_image_grid, mo, plate):
 @app.cell
 def _(grid_stack, mo):
     mo.accordion({"Barcoding cross-cycle alignment (collapsible for length)":mo.vstack(grid_stack)})
-    return
 
 
 @app.cell
@@ -219,7 +206,6 @@ def _(mo):
     mo.md("""
     ## Segmentation
     """)
-    return
 
 
 @app.cell
@@ -233,7 +219,6 @@ def _(images_to_view, mo):
     else:
         seg = mo.md("Nothing with `segmentation` detected")
     seg
-    return
 
 
 @app.cell
@@ -241,7 +226,6 @@ def _(mo):
     mo.md("""
     ## Barcode Calling
     """)
-    return
 
 
 @app.cell
@@ -263,7 +247,6 @@ def _(images_to_view, mo):
     else:
         shift_ui = mo.md("Not detecting any graphs from re-alignment in step 13")
     shift_ui
-    return
 
 
 @app.cell
@@ -283,7 +266,6 @@ def _(htmls_to_view):
 @app.cell
 def _(b, mo):
     mo.iframe(b)
-    return
 
 
 if __name__ == "__main__":
